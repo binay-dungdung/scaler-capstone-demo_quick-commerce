@@ -1,0 +1,17 @@
+{
+  "apiBaseUrl": "http://localhost:8000",
+  "deliveryAddress": {
+    "address": "Flat 4B, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560038",
+    "latitude": 12.9716,
+    "longitude": 77.6412
+  },
+  "map": {
+    "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
+  },
+  "accounts": {
+    "customer": "binay.demo@example.com",
+    "store": "binay.demo.operator@example.com",
+    "rider": "binay.demo.rider@example.com"
+  }
+}

@@ -1,0 +1,27 @@
+# Weekly pull requests for new versions of what the app and its image depend on. Minor and patch updates come as one
+# grouped pull request per ecosystem, so CI tests them together; major versions come one by one.
+version: 2
+updates:
+  # React, Vite, Leaflet and the test tools
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # The pinned action SHAs in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
+
+  # The Node.js and nginx base image digests in the Dockerfile
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

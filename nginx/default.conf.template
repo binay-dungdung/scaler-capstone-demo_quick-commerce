@@ -1,0 +1,40 @@
+# The demo's static files. ${...} values come from the container's environment (see the Dockerfile).
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    # nginx drops a server's add_header lines in any location with its own, so each location sets all of its headers
+    location = /health {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # Settings for this environment, read by the app when it starts
+    location = /config.json {
+        default_type application/json;
+        add_header Cache-Control "no-store" always;
+        add_header Content-Security-Policy "default-src 'none'" always;
+        add_header X-Content-Type-Options nosniff always;
+        return 200 '{"apiBaseUrl":"${API_BASE_URL}","deliveryAddress":{"address":"${DEMO_ADDRESS}","latitude":${DEMO_LATITUDE},"longitude":${DEMO_LONGITUDE}},"map":{"tileUrl":"${MAP_TILE_URL}","attribution":"&copy; <a href=\\"https://www.openstreetmap.org/copyright\\">OpenStreetMap</a> contributors"},"accounts":{"customer":"binay.demo@example.com","store":"binay.demo.operator@example.com","rider":"binay.demo.rider@example.com"}}';
+    }
+
+    # Built files have a hash in their names, so they can be kept for good
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options nosniff always;
+        try_files $uri =404;
+    }
+
+    # The page: scripts, styles and data only from here, API calls only to the API, map tiles only from the tile
+    # server, and never inside another site's frame
+    location / {
+        add_header Cache-Control "no-cache" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: ${MAP_TILE_ORIGIN}; connect-src 'self' ${API_BASE_URL}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        try_files $uri /index.html;
+    }
+}

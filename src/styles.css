@@ -1,0 +1,356 @@
+:root {
+  --green: #0c831f;
+  --green-light: #e8f5ea;
+  --amber: #b26a00;
+  --red: #c62828;
+  --ink: #1f2933;
+  --muted: #6b7680;
+  --line: #e3e7eb;
+  --bg: #f6f7f8;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 16px;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.top h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px 16px;
+  min-width: 0;
+}
+
+.panel-header,
+.card-header,
+.ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.card h3,
+.column h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.headline {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.error {
+  color: var(--red);
+}
+
+.page {
+  padding: 24px;
+}
+
+button {
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.secondary {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+button.link {
+  background: none;
+  color: var(--green);
+  padding: 0;
+  margin: 0;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+}
+
+.login label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.badge {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.badge.live {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.badge.warn {
+  color: var(--amber);
+}
+
+.badge.error {
+  color: var(--red);
+}
+
+.products,
+.orders,
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.products li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.grow {
+  flex: 1;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper button {
+  margin: 0;
+  padding: 2px 10px;
+}
+
+.orders .row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  color: inherit;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  margin: 0;
+}
+
+.orders .row.selected {
+  background: var(--green-light);
+}
+
+.status {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-DELIVERED {
+  color: var(--green);
+}
+
+.status-CANCELLED {
+  color: var(--red);
+}
+
+.steps li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0 4px 22px;
+  position: relative;
+}
+
+.steps li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+
+.step-done::before {
+  background: var(--green);
+  border-color: var(--green) !important;
+}
+
+.step-current {
+  font-weight: 600;
+}
+
+.step-current::before {
+  border-color: var(--green) !important;
+  animation: pulse 1.2s infinite;
+}
+
+.step-upcoming,
+.step-skipped {
+  color: var(--muted);
+}
+
+.step-skipped span:first-child {
+  text-decoration: line-through;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 4px var(--green-light);
+  }
+}
+
+.map {
+  height: 280px;
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pin {
+  font-size: 24px;
+  line-height: 32px;
+  text-align: center;
+  background: none;
+  border: none;
+}
+
+.pin-rider {
+  transition: transform 1.8s linear;
+}
+
+.leaflet-zoom-anim .pin-rider {
+  transition: none;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.column {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 120px;
+}
+
+.ticket {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.ticket-top {
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.ticket button {
+  width: 100%;
+  padding: 4px 8px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-rider,
+  .step-current::before {
+    transition: none;
+    animation: none;
+  }
+}

@@ -15,7 +15,7 @@ RUN npm test && npm run build
 
 # Runs as an unprivileged user on port 8080. The nginx image fills in the template's ${...} from the environment when
 # it starts, which writes config.json and the Content-Security-Policy for this API and map.
-FROM nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 ENV API_BASE_URL=http://localhost:8000 \

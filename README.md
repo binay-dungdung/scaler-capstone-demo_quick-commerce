@@ -62,8 +62,8 @@ Then:
 3. Customer: pick a few items and **Place order**. The store's board shows it under New at once.
 4. Store: **Start picking**, then **Packed**. The customer sees each step; the rider gets the order within about
    15 seconds (the assignment job's interval).
-5. Rider: **Picked up**, choose a speed, **Start the ride**. The customer's map shows the rider moving and the distance
-   shrinking.
+5. Rider: **Picked up**, choose a speed, **Start the ride**. The customer's map shows the rider moving, with the line to
+   the door and the distance shrinking.
 6. Rider: **Handed over** at the door. The customer sees Delivered and their stream ends.
 
 `npm run seed` can run again at any time; it keeps what is already there. It works on an empty database or after the

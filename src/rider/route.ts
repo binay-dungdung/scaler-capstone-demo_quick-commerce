@@ -17,6 +17,14 @@ export function distanceMeters(from: Point, to: Point): number {
 }
 
 /**
+ * The way a rider at this point still has to go: along the street they are on to the customer's, then to the door. It
+ * matches drivingPath, so the line on the map gets shorter as the simulated rider moves along it.
+ */
+export function remainingPath(rider: Point, home: Point): Point[] {
+  return [rider, { latitude: home.latitude, longitude: rider.longitude }, home];
+}
+
+/**
  * The points a simulated rider sends on the way from the store to the customer, one every intervalMs at speedKmph.
  * Riders do not ride in a straight line, so the path goes along one street and then the other (latitude first, then
  * longitude), like a block of city streets. The first point is one step out of the store and the last is the door.

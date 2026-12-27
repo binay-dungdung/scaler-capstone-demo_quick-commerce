@@ -26,4 +26,5 @@ ENV API_BASE_URL=http://localhost:8000 \
     MAP_TILE_ORIGIN=https://tile.openstreetmap.org \
     NGINX_ENVSUBST_FILTER="^(API_BASE_URL|DEMO_|MAP_TILE_)"
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=3s --retries=3 CMD wget -q -O /dev/null http://localhost:8080/health || exit 1
+# 127.0.0.1, not localhost: that can mean ::1, and nginx here listens on IPv4 only
+HEALTHCHECK --interval=10s --timeout=3s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1

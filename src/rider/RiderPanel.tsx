@@ -32,7 +32,6 @@ export function RiderPanel({ session, config }: { session: Session; config: Demo
   const [rider, setRider] = useState<Rider | null>(null);
   const [current, setCurrent] = useState<RiderDelivery | null>(null);
   const [position, setPosition] = useState<Point | null>(null);
-  const [trail, setTrail] = useState<Point[]>([]);
   const [speed, setSpeed] = useState(SPEEDS[0]!.kmph);
   const [riding, setRiding] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,7 +71,6 @@ export function RiderPanel({ session, config }: { session: Session; config: Demo
     if (update === null) {
       setCurrent(null);
       setRiding(false);
-      setTrail([]);
       void api.me(session).then(setRider, () => undefined);
       return;
     }
@@ -111,7 +109,6 @@ export function RiderPanel({ session, config }: { session: Session; config: Demo
       }
       index++;
       setPosition(point);
-      setTrail((points) => [...points, point]);
       api.sendLocation(session, point.latitude, point.longitude).catch((e: unknown) => setError(describe(e)));
     }, RIDING_INTERVAL_MS);
     return () => clearInterval(timer);
@@ -230,7 +227,7 @@ export function RiderPanel({ session, config }: { session: Session; config: Demo
               {arrived ? 'Handed over' : 'Handed over (skip the ride)'}
             </button>
           )}
-          <DeliveryMap tileUrl={config.map.tileUrl} attribution={config.map.attribution} pins={pins} trail={trail} />
+          <DeliveryMap tileUrl={config.map.tileUrl} attribution={config.map.attribution} pins={pins} />
         </div>
       )}
     </div>

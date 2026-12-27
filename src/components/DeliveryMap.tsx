@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
-import type { Point } from '../rider/route';
+import { remainingPath, type Point } from '../rider/route';
 
 export interface MapPin {
   id: string;
@@ -14,18 +14,17 @@ interface Props {
   tileUrl: string;
   attribution: string;
   pins: MapPin[];
-  /** The rider's path so far. */
-  trail?: Point[];
 }
 
 const ICON_TEXT: Record<MapPin['kind'], string> = { store: '🏬', home: '🏠', rider: '🛵' };
 
 /**
- * A Leaflet map with pins drawn as text icons (no image files to bundle). The map fits the pins when they first appear
+ * A Leaflet map with pins drawn as text icons (no image files to bundle). A solid line shows the way the rider still
+ * has to go, so it gets shorter as they ride. The map fits the pins when they first appear
  * and when a pin is added or removed, but not when the rider merely moves, so the viewer can pan and zoom while
  * following the ride.
  */
-export function DeliveryMap({ tileUrl, attribution, pins, trail = [] }: Props) {
+export function DeliveryMap({ tileUrl, attribution, pins }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, L.Marker>());
@@ -39,7 +38,7 @@ export function DeliveryMap({ tileUrl, attribution, pins, trail = [] }: Props) {
     const created = L.map(element.current, { zoomControl: true, attributionControl: true });
     L.tileLayer(tileUrl, { attribution, maxZoom: 19 }).addTo(created);
     created.setView([12.9716, 77.6412], 14);
-    line.current = L.polyline([], { color: '#0c831f', weight: 4, opacity: 0.7 }).addTo(created);
+    line.current = L.polyline([], { color: '#0c831f', weight: 6, opacity: 0.9 }).addTo(created);
     map.current = created;
     const current = markers.current;
     return () => {
@@ -65,12 +64,18 @@ export function DeliveryMap({ tileUrl, attribution, pins, trail = [] }: Props) {
         const icon = L.divIcon({
           className: `pin pin-${pin.kind}`,
           html: `<span aria-hidden="true">${ICON_TEXT[pin.kind]}</span>`,
-          iconSize: [32, 32],
-          iconAnchor: [16, 16],
+          iconSize: [36, 36],
+          iconAnchor: [18, 18],
         });
         markers.current.set(
           pin.id,
-          L.marker([pin.at.latitude, pin.at.longitude], { icon, title: pin.label, alt: pin.label }).addTo(target),
+          L.marker([pin.at.latitude, pin.at.longitude], {
+            icon,
+            title: pin.label,
+            alt: pin.label,
+            // The rider stays on top where pins overlap, at the store and at the door
+            zIndexOffset: pin.kind === 'rider' ? 1000 : 0,
+          }).addTo(target),
         );
       }
     }
@@ -92,8 +97,11 @@ export function DeliveryMap({ tileUrl, attribution, pins, trail = [] }: Props) {
   }, [pins]);
 
   useEffect(() => {
-    line.current?.setLatLngs(trail.map((point) => [point.latitude, point.longitude] as [number, number]));
-  }, [trail]);
+    const rider = pins.find((pin) => pin.kind === 'rider');
+    const home = pins.find((pin) => pin.kind === 'home');
+    const way = rider && home ? remainingPath(rider.at, home.at) : [];
+    line.current?.setLatLngs(way.map((point) => [point.latitude, point.longitude] as [number, number]));
+  }, [pins]);
 
   return <div className="map" ref={element} role="region" aria-label="Delivery map" />;
 }

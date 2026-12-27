@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { distanceMeters, drivingPath } from './route';
+import { distanceMeters, drivingPath, remainingPath } from './route';
 
 const STORE = { latitude: 12.9784, longitude: 77.6408 };
 const HOME = { latitude: 12.9716, longitude: 77.6412 };
@@ -36,5 +36,16 @@ describe('drivingPath', () => {
 
   it('gives one point when the rider is already there', () => {
     expect(drivingPath(HOME, HOME, 20, 2000)).toEqual([HOME]);
+  });
+});
+
+describe('remainingPath', () => {
+  it('gets shorter with every point of the ride and is nothing at the door', () => {
+    const length = (way: { latitude: number; longitude: number }[]) =>
+      way.slice(1).reduce((total, point, i) => total + distanceMeters(way[i]!, point), 0);
+    const lengths = [STORE, ...drivingPath(STORE, HOME, 20, 2000)].map((at) => length(remainingPath(at, HOME)));
+
+    lengths.slice(1).forEach((next, i) => expect(next).toBeLessThan(lengths[i]!));
+    expect(lengths.at(-1)).toBeCloseTo(0, 0);
   });
 });

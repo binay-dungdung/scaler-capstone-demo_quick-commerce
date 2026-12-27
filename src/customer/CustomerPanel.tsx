@@ -269,7 +269,6 @@ function Tracking({ session, config, orderId, onStatus }: TrackingProps) {
         tileUrl={config.map.tileUrl}
         attribution={config.map.attribution}
         pins={pins}
-        trail={tracking.riderTrail}
       />
       {order && (
         <p className="muted small">
